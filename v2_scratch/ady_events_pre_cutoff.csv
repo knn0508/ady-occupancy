@@ -1,0 +1,12 @@
+﻿published,route,rule,start,end,departures,source
+2025-05-12,Baku-Qabala,regime: both directions Sat and Sun,2025-05-31,2025-10-10,Baku 07:30 / Qabala 19:00,https://redaktor.az/news/actual/279666-baki-qebele-baki-qatari-senbe-ve-bazar-gunleri-her-iki-istiqametde-hereket-edecek
+2025-06-25,Baku-Qabala,extra holiday trips (4),2025-06-26,2025-06-27,Baku 07:30 / Qabala 19:00,https://report.az/infrastruktur/ady-qeyri-is-gunlerinde-guclendirilmis-rejimde-fealiyyet-gosterecek
+2025-09-17,Baku-Qabala,"regime: Baku->Qabala Sat only, Qabala->Baku Sun only",2025-10-11,,,https://report.az/infrastruktur/baki-qebele-baki-sernisin-qatarinin-qrafiki-desiyir
+2025-12-24,Baku-Qabala,extra holiday trips,2025-12-31,2026-01-04,Baku 07:30 / Qabala 19:00,https://report.az/infrastruktur/ady-bayram-gunlerinde-guclendirilmis-rejimde-fealiyyet-gosterecek2412
+2025-12-24,Baku-Qazax,"extra: 1, 2, 4 Jan only",2026-01-01,2026-01-04,Baku 07:45 / Qazax 16:40,https://report.az/infrastruktur/ady-bayram-gunlerinde-guclendirilmis-rejimde-fealiyyet-gosterecek2412
+2025-12-24,Baku-Aghstafa,extra: 26-31 Dec and 1-4 Jan,2025-12-26,2026-01-04,"Baku 08:30 / Aghstafa 17:12 (Dec), 17:20 (Jan)",https://report.az/infrastruktur/ady-bayram-gunlerinde-guclendirilmis-rejimde-fealiyyet-gosterecek2412
+2025-12-24,Baku-Aghdam,extra: 31 Dec and 3 Jan only,2025-12-31,2026-01-03,Baku 07:10 / Aghdam 18:10,https://report.az/infrastruktur/ady-bayram-gunlerinde-guclendirilmis-rejimde-fealiyyet-gosterecek2412
+2026-01-07,Ganja-Qabala,regime: daily,2026-01-12,,Ganja 10:10 / Qabala 18:00,https://azertag.az/xeber/gence_qebele_gence_marsrutu_uzre_qatarlarin_hereket_qrafiki_achiqlanib-3955879
+2026-02-25,Baku-Qabala,daily trips,2026-03-20,2026-03-30,,https://1news.az/az/news/20260225023221687-ADY-Novruz-ve-Ramazan-bayramlari-ile-elaqedar-elave-qatar-reysleri-teyin-edir
+2026-02-25,Baku-Aghstafa,daily trips,2026-03-19,2026-03-30,,https://1news.az/az/news/20260225023221687-ADY-Novruz-ve-Ramazan-bayramlari-ile-elaqedar-elave-qatar-reysleri-teyin-edir
+2026-02-25,Baku-Aghdam,extra: 23 and 25 Mar only,2026-03-23,2026-03-25,,https://1news.az/az/news/20260225023221687-ADY-Novruz-ve-Ramazan-bayramlari-ile-elaqedar-elave-qatar-reysleri-teyin-edir

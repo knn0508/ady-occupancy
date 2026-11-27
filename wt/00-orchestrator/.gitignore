@@ -1,0 +1,21 @@
+# Competition data and generated artifacts must NEVER be committed
+/data
+/artifacts
+/experiments
+/.agents
+*.csv
+*.parquet
+*.feather
+*.pkl
+*.joblib
+*.zip
+.env
+# Python / local
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+CLAUDE.local.md
+.claude/settings.local.json
+.DS_Store

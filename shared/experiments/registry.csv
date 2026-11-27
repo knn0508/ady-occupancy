@@ -1,0 +1,103 @@
+experiment,git_sha,config_hash,wrmse_A,wrmse_B,wrmse_C,cv_summary,notes
+baseline_hist_mean,ecd4123,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+lgbm_v1,e51e15c,d3a13d72,0.1907,0.1461,0.2036,0.1828,fallback static+calendar features
+lgbm_v2,390b600,d3a13d72,0.2228,0.1493,0.2310,0.2064,02 build_features v1
+lgbm_v3,9ebc3ef,d3a13d72,0.2603,0.1477,0.2045,0.2182,02 build_features v1
+lgbm_v4,5d5b081,d3a13d72,0.1668,0.1109,0.1898,0.1586,02 build_features leave-window-out + cal_* (agent/02 b384c83)
+xgb_v1,9e53cb6,a596260a,0.1646,0.1170,0.2035,0.1624,xgboost; 02 build_features leave-window-out + cal_*
+cat_v1,9e53cb6,30f55d5e,0.1788,0.1178,0.1875,0.1657,02 build_features leave-window-out + cal_*
+lgbm_v5,758cdd5,d3a13d72,0.1775,0.1240,0.2043,0.1708,02 recent_level/yoy no own-trip (agent/02 99a501c)
+lgbm_v6,64b5afc,d3a13d72,0.1679,0.1141,0.1914,0.1603,02 latest (dep_hour_mode; reduced_stock; pinned calendar); TT A/B/C/sum 0.1300/0.0865/0.1331/0.1199
+lgbm_v6x,64b5afc,d3a13d72,0.2019,0.1084,0.2132,0.1813,02 latest; TT A/B/C/sum 0.1313/0.0958/0.1629/0.1303; excl_extra_trains_in_fit
+alt_stat_mean,2f5989f,c85b75dd,0.18374,0.15656,0.25363,0.19442,"stat_mean {""hol"": false} | tt A 0.12007 B 0.10142 C 0.20806 sum 0.13741"
+alt_two_stage,ecd4123,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+alt_routed,1630948,99914b93,0.17521,0.14766,0.24220,0.18507,routed {} | tt A 0.11734 B 0.08577 C 0.20069 sum 0.13028
+alt_routed_off,f28c75a,99914b93,0.17161,0.14766,0.24145,0.18308,routed {} | tt A 0.11734 B 0.08577 C 0.20069 sum 0.13028
+blend_main731_734,3f9a839,-,0.1269,0.0830,0.1267,TT sum .1159 (v4 .1190),NNLS on 731-734 only over v4/v6/xgb/cat/alt_two_stage/alt_routed; others = lgbm_v4; weights leave-one-fold-out
+blend_fixed_w,e71bdd3,-,0.1181,0.0798,0.1335,TT sum .1124 (GBM mean .1214); 27/28 pseudo-fold w=.5 .2473 (GBM3 .2737 alt .2463),mean(lgbm_v4 xgb_v1 cat_v1)+alt_routed w_alt .5 for 731-734 and 27/28 .3 for 709/710; A/B/C exclude 27/28 weight effect
+alt_routed_v2,ecd4123,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+lgbm_nodep,ecd4123,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,ecd4123,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,ecd4123,a596260a,0.1623,0.1127,0.2060,0.1608,default params; TT A/B/C/sum 0.1236/0.0880/0.1624/0.1244; seeds=3
+cat_nodep,ecd4123,30f55d5e,0.1698,0.0969,0.1856,0.1555,default params; TT A/B/C/sum 0.1352/0.0845/0.1282/0.1208; seeds=3
+lgbm_nodep_tsh,2e82b08,172d0ec9,0.1638,0.1014,0.1912,0.1551,tuned params from pre-tsh features; 02 tip 3a6fe46; TT A/B/C/sum 0.1199/0.0885/0.1292/0.1144; seeds=5
+lgbm_nodep_tsh2,2e82b08,634403af,0.1598,0.0982,0.1892,0.1518,Optuna re-tuned on tsh features; 02 tip 3a6fe46; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+baseline_hist_mean,dac9a47,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,dac9a47,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,dac9a47,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep,dac9a47,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,dac9a47,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,dac9a47,a596260a,0.1623,0.1127,0.2060,0.1608,default params; TT A/B/C/sum 0.1236/0.0880/0.1624/0.1244; seeds=3
+cat_nodep,dac9a47,30f55d5e,0.1698,0.0969,0.1856,0.1555,default params; TT A/B/C/sum 0.1352/0.0845/0.1282/0.1208; seeds=3
+baseline_hist_mean,dac9a47,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,dac9a47,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,dac9a47,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep,dac9a47,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,dac9a47,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,dac9a47,a596260a,0.1623,0.1127,0.2060,0.1608,default params; TT A/B/C/sum 0.1236/0.0880/0.1624/0.1244; seeds=3
+cat_nodep,dac9a47,30f55d5e,0.1698,0.0969,0.1856,0.1555,default params; TT A/B/C/sum 0.1352/0.0845/0.1282/0.1208; seeds=3
+baseline_hist_mean,36f67f1,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,36f67f1,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,36f67f1,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep,36f67f1,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,36f67f1,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,36f67f1,a596260a,0.1623,0.1127,0.2060,0.1608,default params; TT A/B/C/sum 0.1236/0.0880/0.1624/0.1244; seeds=3
+cat_nodep_tuned,ba47988,208efac5,0.1647,0.0999,0.1917,0.1553,Optuna TT tuned; TT A/B/C/sum 0.1274/0.0880/0.1331/0.1190; seeds=3
+cat_nodep,36f67f1,30f55d5e,0.1698,0.0969,0.1856,0.1555,default params; TT A/B/C/sum 0.1352/0.0845/0.1282/0.1208; seeds=3
+baseline_hist_mean,36f67f1,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,36f67f1,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,36f67f1,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep,36f67f1,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,36f67f1,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,36f67f1,a596260a,0.1623,0.1127,0.2060,0.1608,default params; TT A/B/C/sum 0.1236/0.0880/0.1624/0.1244; seeds=3
+cat_nodep,36f67f1,30f55d5e,0.1698,0.0969,0.1856,0.1555,default params; TT A/B/C/sum 0.1352/0.0845/0.1282/0.1208; seeds=3
+xgb_nodep_tuned,ba47988,3ecb7c7e,0.1664,0.1025,0.1876,0.1557,Optuna TT tuned; TT A/B/C/sum 0.1200/0.0886/0.1301/0.1147; seeds=3
+baseline_hist_mean,ee9427f,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,ee9427f,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,ee9427f,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep,ee9427f,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,ee9427f,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,ee9427f,3ecb7c7e,0.1664,0.1025,0.1876,0.1557,default params; TT A/B/C/sum 0.1200/0.0886/0.1301/0.1147; seeds=3
+cat_nodep,ee9427f,208efac5,0.1647,0.0999,0.1917,0.1553,default params; TT A/B/C/sum 0.1274/0.0880/0.1331/0.1190; seeds=3
+baseline_hist_mean,ee9427f,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,ee9427f,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,ee9427f,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep_sqrt,017114f,634403af,0.1527,0.0953,0.1942,0.1487,target sqrt; tsh params; TT A/B/C/sum 0.1128/0.0812/0.1343/0.1103; seeds=3
+lgbm_nodep,ee9427f,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_nodep_log1p,017114f,634403af,0.1543,0.0965,0.1911,0.1490,target log1p; tsh params; TT A/B/C/sum 0.1155/0.0813/0.1324/0.1112; seeds=3
+lgbm_main,ee9427f,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+lgbm_nodep_hl180,06a2668,634403af,0.1694,0.0968,0.1955,0.1578,recency half-life 180 d; tsh params; TT A/B/C/sum 0.1226/0.0839/0.1442/0.1184; seeds=3
+xgb_nodep,ee9427f,3ecb7c7e,0.1664,0.1025,0.1876,0.1557,tuned Optuna TT; TT A/B/C/sum 0.1200/0.0886/0.1301/0.1147; seeds=3
+lgbm_nodep_hl365,06a2668,634403af,0.1651,0.0964,0.1962,0.1557,recency half-life 365 d; tsh params; TT A/B/C/sum 0.1191/0.0832/0.1434/0.1162; seeds=3
+cat_nodep,ee9427f,208efac5,0.1647,0.0999,0.1917,0.1553,tuned Optuna TT; TT A/B/C/sum 0.1274/0.0880/0.1331/0.1190; seeds=3
+baseline_hist_mean,8d8809b,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,8d8809b,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,8d8809b,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep,8d8809b,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,8d8809b,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,8d8809b,3ecb7c7e,0.1664,0.1025,0.1876,0.1557,tuned Optuna TT; TT A/B/C/sum 0.1200/0.0886/0.1301/0.1147; seeds=3
+cat_nodep,8d8809b,208efac5,0.1648,0.1006,0.1905,0.1552,tuned Optuna TT; TT A/B/C/sum 0.1283/0.0886/0.1316/0.1192; seeds=5
+baseline_hist_mean,8d8809b,9d83e4a4,0.18408,0.15389,0.25795,0.19500,mean per train_n x segment_order x dow
+alt_routed_v2,8d8809b,99914b93,0.17713,0.14071,0.23793,0.18323,routed {} | tt A 0.11850 B 0.07801 C 0.19954 sum 0.12864
+alt_two_stage,8d8809b,99914b93,0.18241,0.15248,0.24885,0.19153,two_stage {} | tt A 0.12376 B 0.09233 C 0.20685 sum 0.13667
+lgbm_nodep,8d8809b,634403af,0.1598,0.0982,0.1892,0.1518,tuned Optuna TT; TT A/B/C/sum 0.1163/0.0839/0.1297/0.1116; seeds=5
+lgbm_main,8d8809b,634403af,0.1579,0.0993,0.1897,0.1512,tuned Optuna TT; TT A/B/C/sum 0.1146/0.0839/0.1308/0.1110; seeds=5
+xgb_nodep,8d8809b,3ecb7c7e,0.1664,0.1025,0.1876,0.1557,tuned Optuna TT; TT A/B/C/sum 0.1200/0.0886/0.1301/0.1147; seeds=3
+cat_nodep,8d8809b,208efac5,0.1648,0.1006,0.1905,0.1552,tuned Optuna TT; TT A/B/C/sum 0.1283/0.0886/0.1316/0.1192; seeds=5
+alt_corridor_ts,3615fe6,99914b93,0.18196,0.14411,0.25732,0.19134,corridor_ts {} | tt A 0.11581 B 0.07733 C 0.21058 sum 0.12988
+alt_routed_v2,3615fe6,99914b93,0.17652,0.14067,0.23769,0.18285,routed {} | tt A 0.11860 B 0.07802 C 0.19881 sum 0.12851
+alt_trip_gbm,3615fe6,99914b93,0.14637,0.10492,0.18168,0.14484,trip_gbm {} | tt A 0.12472 B 0.07087 C 0.14619 sum 0.11662
+lgbm_nodep,3615fe6,634403af,0.1470,0.0969,0.1700,0.1402,upgraded features v2; TT A/B/C/sum 0.1214/0.0760/0.1183/0.1093; seeds=5
+xgb_nodep,3615fe6,3ecb7c7e,0.1543,0.0969,0.1821,0.1469,upgraded features v2; TT A/B/C/sum 0.1245/0.0737/0.1316/0.1136; seeds=5
+lgbm_main,3615fe6,634403af,0.1463,0.0968,0.1679,0.1393,upgraded features v2; TT A/B/C/sum 0.1210/0.0769/0.1160/0.1087; seeds=5
+cat_nodep,3615fe6,208efac5,0.1483,0.1161,0.1844,0.1493,upgraded features v2; TT A/B/C/sum 0.1241/0.0812/0.1359/0.1163; seeds=5
+alt_corridor_ts,3615fe6,99914b93,0.18470,0.11821,0.20248,0.17252,corridor_ts {} | tt A 0.12050 B 0.07770 C 0.12062 sum 0.10983
+alt_trip_gbm,3615fe6,99914b93,0.14801,0.10278,0.18629,0.14627,trip_gbm {} | tt A 0.12732 B 0.07050 C 0.15399 sum 0.11978
+lgbm_nodep,3615fe6,634403af,0.1523,0.0952,0.1695,0.1423,upgraded features v3; TT A/B/C/sum 0.1295/0.0751/0.1179/0.1130; seeds=5
+lgbm_main,3615fe6,634403af,0.1515,0.0938,0.1700,0.1417,upgraded features v3; TT A/B/C/sum 0.1285/0.0749/0.1183/0.1125; seeds=5
+xgb_nodep,3615fe6,3ecb7c7e,0.1556,0.0961,0.1837,0.1477,upgraded features v3; TT A/B/C/sum 0.1273/0.0761/0.1346/0.1163; seeds=5
+alt_trip_gbm,3615fe6,99914b93,0.14624,0.10545,0.18128,0.14480,trip_gbm {} | tt A 0.12429 B 0.07076 C 0.14553 sum 0.11622
+lgbm_nodep,3615fe6,634403af,0.1463,0.0970,0.1695,0.1398,upgraded features v3 clean; TT A/B/C/sum 0.1205/0.0760/0.1178/0.1087; seeds=5
+lgbm_main,3615fe6,634403af,0.1462,0.0964,0.1684,0.1393,upgraded features v3 clean; TT A/B/C/sum 0.1213/0.0768/0.1166/0.1090; seeds=5
+xgb_nodep,3615fe6,3ecb7c7e,0.1538,0.0972,0.1824,0.1468,upgraded features v3 clean; TT A/B/C/sum 0.1241/0.0742/0.1320/0.1136; seeds=5
+alt_corridor_ts,3615fe6,99914b93,0.18326,0.11811,0.20175,0.17160,corridor_ts {} | tt A 0.11800 B 0.07742 C 0.11936 sum 0.10820

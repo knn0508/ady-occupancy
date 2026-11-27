@@ -1,0 +1,9 @@
+{
+ "learning_rate": 0.058635896153037784,
+ "num_leaves": 8,
+ "min_child_samples": 181,
+ "feature_fraction": 0.926250623333111,
+ "bagging_fraction": 0.5103767759520487,
+ "lambda_l2": 7.4481296135019415,
+ "n_estimators": 1100
+}

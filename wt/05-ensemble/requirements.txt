@@ -1,0 +1,14 @@
+# Initial dependencies (Agent 00 owns this file). All licences allow commercial use.
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+lightgbm
+xgboost
+catboost
+optuna
+pyyaml
+holidays==0.91
+convertdate==2.4.1
+pytest

@@ -1,0 +1,62 @@
+{
+  "models": [
+    "lgbm_nodep",
+    "lgbm_main",
+    "xgb_nodep",
+    "cat_nodep",
+    "alt_trip_gbm",
+    "alt_corridor_ts",
+    "alt_routed_v2"
+  ],
+  "corridor_trains": {
+    "731-734": [731, 732, 733, 734],
+    "709/710": [709, 710],
+    "27/28": [27, 28]
+  },
+  "corridor_weights": {
+    "731-734": {
+      "alt_corridor_ts": 0.45,
+      "alt_routed_v2": 0.10,
+      "lgbm_main": 0.15,
+      "lgbm_nodep": 0.10,
+      "xgb_nodep": 0.10,
+      "cat_nodep": 0.05,
+      "alt_trip_gbm": 0.05
+    },
+    "709/710": {
+      "alt_corridor_ts": 0.65,
+      "alt_trip_gbm": 0.15,
+      "cat_nodep": 0.10,
+      "lgbm_nodep": 0.05,
+      "xgb_nodep": 0.05
+    },
+    "27/28": {
+      "alt_corridor_ts": 0.90,
+      "cat_nodep": 0.05,
+      "lgbm_nodep": 0.05
+    }
+  },
+  "corridor_daytype_weights": {
+    "27/28": {
+      "weekday_or_ramadan": {
+        "alt_corridor_ts": 0.92,
+        "cat_nodep": 0.04,
+        "lgbm_nodep": 0.04
+      },
+      "non_ramadan_offday": {
+        "alt_corridor_ts": 0.85,
+        "cat_nodep": 0.10,
+        "alt_trip_gbm": 0.05
+      }
+    }
+  },
+  "default_weights": {
+    "alt_corridor_ts": 0.50,
+    "alt_trip_gbm": 0.20,
+    "cat_nodep": 0.10,
+    "lgbm_nodep": 0.10,
+    "xgb_nodep": 0.10
+  },
+  "tie_zero_stop_pairs": true,
+  "notes": "Upgraded CorridorTwoStage with Deep-Ramadan (day>=7), Long-Block Day 1-2 inbound plunge on 731/733, Mega-Block Mon-Thu mid-trough & Sat/Sun directional wave on 709/710, early-April Post-Mega-Block exhaustion, un-inflated Gazakh terminal ratio (k=0.05), and recency-weighted (hl=16d) steady-state 27/28 baseline."
+}

@@ -1,0 +1,7 @@
+{
+  "base_models": ["lgbm_nodep", "xgb_nodep", "cat_nodep"],
+  "alt_model": "alt_routed_v2",
+  "w_alt_by_train": {"27": 0.5, "28": 0.5, "709": 0.3, "710": 0.3, "731": 0.5, "732": 0.5, "733": 0.5, "734": 0.5},
+  "w_alt_default": 0.3,
+  "notes": "fixed shrunk weights; 731-734/709/710 from TT CV A/B/C, 27/28 from cv.split_27_28 pseudo-fold; no LB used"
+}
